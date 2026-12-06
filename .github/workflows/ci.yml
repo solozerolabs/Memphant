@@ -3,9 +3,9 @@ name: ci
 on:
   pull_request:
   push:
-    branches:
-      - main
-      - "codex/**"
+    # Default branch only: a PR branch already runs via pull_request, so an
+    # unfiltered push billed every PR commit twice.
+    branches: [main]
 
 permissions:
   contents: read
